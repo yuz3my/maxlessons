@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 // Parede de "fotos" coladas com fita — tudo em CSS, sem imagens de ninguém.
 const snaps = [
   { cap: 'mannequin', cls: 's1', rot: -6 },
-  { cap: 'render ✦', cls: 's2', rot: 4 },
+  { cap: 'trusted by big brands ✦', cls: 's2', rot: 4 },
   { cap: 'textures', cls: 's3', rot: -3 },
   { cap: 'UV map', cls: 's4', rot: 7 },
   { cap: 'MAX ★', cls: 's5', rot: -9 },
