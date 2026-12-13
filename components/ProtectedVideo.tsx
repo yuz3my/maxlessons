@@ -33,6 +33,10 @@ export default function ProtectedVideo({ src, watermark }: { src: string; waterm
         draggable={false}
         onContextMenu={(e) => e.preventDefault()}
       />
+      <span className="logo-mark" aria-hidden>
+        <b>MAX</b>
+        <i>commissions lessons</i>
+      </span>
       <span className="watermark" style={SPOTS[spot]} aria-hidden>{watermark}</span>
     </div>
   );

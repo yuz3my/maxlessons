@@ -62,8 +62,8 @@ main, .nav, .foot { position: relative; z-index: 1; }
 /* nav */
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; max-width: 1164px; margin: 0 auto; flex-wrap: wrap; }
 .logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
-.logo .chrome { font-family: 'Bowlby One', sans-serif; font-size: 30px; }
-.logo-sub { font-family: 'Permanent Marker', cursive; color: var(--pink); font-size: 16px; transform: rotate(-3deg); }
+.logo .chrome { font-family: 'Bowlby One', sans-serif; font-size: 46px; line-height: 1; }
+.logo-sub { font-family: 'Permanent Marker', cursive; color: var(--pink); font-size: 22px; transform: rotate(-3deg); }
 .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-weight: 500; }
 .nav-links a { text-decoration: none; opacity: .85; }
 .nav-links a:hover { opacity: 1; color: var(--pink2); }
@@ -267,4 +267,21 @@ a.lesson-card:hover { transform: translateY(-4px) rotate(-.5deg); border-color: 
   transform: translateX(-50%);
   border-radius: 22px;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 46, 136, .25);
+}
+
+@media (max-width: 520px) { .logo .chrome { font-size: 36px; } .logo-sub { font-size: 17px; } }
+
+/* logo grande da Max no meio do vídeo (aparece em qualquer gravação de tela) */
+.logo-mark {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform: rotate(-12deg); opacity: .16; mix-blend-mode: screen;
+}
+.logo-mark b {
+  font-family: 'Bowlby One', sans-serif; font-weight: 400; color: #fff; line-height: .9;
+  font-size: clamp(70px, 16vw, 200px); letter-spacing: .02em;
+}
+.logo-mark i {
+  font-family: 'Permanent Marker', cursive; font-style: normal; color: #ff8fc1;
+  font-size: clamp(22px, 4.4vw, 54px); margin-top: -.2em;
 }
