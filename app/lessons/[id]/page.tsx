@@ -1,0 +1,63 @@
+import Link from 'next/link';
+import { notFound, redirect } from 'next/navigation';
+import { getSession } from '@/lib/session';
+import { supabaseAdmin } from '@/lib/supabase/admin';
+
+function youtubeId(url: string) {
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  return m?.[1] ?? null;
+}
+
+function Video({ url }: { url: string }) {
+  const yt = youtubeId(url);
+  if (yt) {
+    return (
+      <div className="video">
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${yt}`}
+          title="lesson video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+  if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
+    return <div className="video"><video src={url} controls playsInline /></div>;
+  }
+  return <p><a className="btn btn-chrome btn-small" href={url} target="_blank" rel="noreferrer">open the video ↗</a></p>;
+}
+
+// Texto simples: linha começando com "# " vira subtítulo; linha em branco separa parágrafos.
+function Body({ text }: { text: string }) {
+  return (
+    <div className="prose">
+      {text.split(/\n{2,}/).map((block, i) =>
+        block.startsWith('# ') ? <h3 key={i}>{block.slice(2)}</h3> : <p key={i}>{block}</p>,
+      )}
+    </div>
+  );
+}
+
+export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const { user, profile } = await getSession();
+  if (!user) redirect(`/login?next=/lessons/${id}`);
+  if (!profile || !(profile.unlocked || profile.role === 'teacher')) redirect('/lessons');
+
+  const { data: lesson } = await supabaseAdmin().from('lessons').select('*').eq('id', id).maybeSingle();
+  if (!lesson) notFound();
+
+  return (
+    <article className="container narrow page lesson">
+      <Link href="/lessons" className="back">← all lessons</Link>
+      <h1 className="title chrome">{lesson.title}</h1>
+      {lesson.summary && <p className="lead" style={{ marginTop: -8 }}>{lesson.summary}</p>}
+      {lesson.video_url ? <Video url={lesson.video_url} /> : lesson.cover_url && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="hero-img" src={lesson.cover_url} alt="" />
+      )}
+      {lesson.body && <Body text={lesson.body} />}
+    </article>
+  );
+}
