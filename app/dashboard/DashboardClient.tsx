@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
+import { supabaseBrowser } from '@/lib/supabase/client';
 
 type L = { id: string; title: string; created_at: string };
 
@@ -19,6 +20,23 @@ export default function DashboardClient({ lessons }: { lessons: L[] }) {
     const fd = new FormData(e.currentTarget);
     const notify = fd.get('notify') === 'on';
     try {
+      // Vídeo protegido: sobe direto pro Supabase e manda só o caminho pro site
+      const video = fd.get('video');
+      fd.delete('video');
+      if (video instanceof File && video.size > 0) {
+        setMsg({ kind: 'ok', text: 'Uploading video... keep this tab open ✦' });
+        const u = await fetch('/api/lessons/upload-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename: video.name }),
+        }).then((r) => r.json());
+        if (!u.ok) throw new Error(u.error);
+        const { error } = await supabaseBrowser().storage.from('lesson-videos').uploadToSignedUrl(u.path, u.token, video, { contentType: video.type });
+        if (error) throw new Error(error.message.includes('size') || error.message.includes('large')
+          ? 'The video is too big for your Supabase plan (free plan: 50 MB per file).'
+          : `Video upload failed: ${error.message}`);
+        fd.set('video_path', u.path);
+      }
       const r = await fetch('/api/lessons', { method: 'POST', body: fd });
       const j = await r.json();
       if (j.ok) {
@@ -28,8 +46,8 @@ export default function DashboardClient({ lessons }: { lessons: L[] }) {
       } else {
         setMsg({ kind: 'err', text: j.error ?? 'Something went wrong.' });
       }
-    } catch {
-      setMsg({ kind: 'err', text: 'No connection. Try again.' });
+    } catch (err) {
+      setMsg({ kind: 'err', text: err instanceof Error && err.message ? err.message : 'No connection. Try again.' });
     }
     setBusy(false);
   }
@@ -54,11 +72,16 @@ export default function DashboardClient({ lessons }: { lessons: L[] }) {
           <input id="summary" name="summary" className="input" maxLength={240} />
         </div>
         <div>
-          <label htmlFor="video_url">video link (unlisted YouTube, or .mp4)</label>
+          <label htmlFor="video">protected video (can&apos;t be downloaded, watermarked with the student&apos;s name)</label>
+          <input id="video" name="video" className="input" type="file" accept="video/mp4,video/webm,video/quicktime" />
+          <p className="muted small" style={{ margin: '6px 0 0' }}>.mp4 works best. Free Supabase plan: up to 50 MB per video.</p>
+        </div>
+        <div>
+          <label htmlFor="video_url">or a video link (unlisted YouTube). Easier to download.</label>
           <input id="video_url" name="video_url" className="input" type="url" placeholder="https://youtu.be/..." />
         </div>
         <div>
-          <label htmlFor="cover">cover (image up to 5 MB)</label>
+          <label htmlFor="cover">cover (image up to 4 MB)</label>
           <input id="cover" name="cover" className="input" type="file" accept="image/*" />
         </div>
         <div>

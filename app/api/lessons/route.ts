@@ -27,8 +27,8 @@ export async function POST(req: Request) {
   let cover_url: string | null = null;
   const file = fd.get('cover');
   if (file instanceof File && file.size > 0) {
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ ok: false, error: 'The cover can be 5 MB max.' }, { status: 400 });
+    if (file.size > 4 * 1024 * 1024) {
+      return NextResponse.json({ ok: false, error: 'The cover can be 4 MB max.' }, { status: 400 });
     }
     if (!file.type.startsWith('image/')) {
       return NextResponse.json({ ok: false, error: 'The cover has to be an image.' }, { status: 400 });
@@ -40,6 +40,9 @@ export async function POST(req: Request) {
     cover_url = db.storage.from('lesson-covers').getPublicUrl(path).data.publicUrl;
   }
 
+  const videoPath = String(fd.get('video_path') ?? '');
+  const video_path = /^[0-9a-f-]{36}\.(mp4|webm|mov)$/.test(videoPath) ? videoPath : null;
+
   const { data: lesson, error } = await db
     .from('lessons')
     .insert({
@@ -48,6 +51,7 @@ export async function POST(req: Request) {
       body: String(fd.get('body') ?? '').trim() || null,
       video_url: httpsOrNull(fd.get('video_url')),
       cover_url,
+      video_path,
       author_id: user.id,
     })
     .select('id,title,summary,cover_url')
@@ -65,6 +69,9 @@ export async function DELETE(req: Request) {
   if (!user) return NextResponse.json({ ok: false, error: 'Only Max can delete.' }, { status: 403 });
   const id = new URL(req.url).searchParams.get('id');
   if (!id) return NextResponse.json({ ok: false }, { status: 400 });
-  await supabaseAdmin().from('lessons').delete().eq('id', id);
+  const db = supabaseAdmin();
+  const { data: old } = await db.from('lessons').select('video_path').eq('id', id).maybeSingle();
+  await db.from('lessons').delete().eq('id', id);
+  if (old?.video_path) await db.storage.from('lesson-videos').remove([old.video_path]);
   return NextResponse.json({ ok: true });
 }

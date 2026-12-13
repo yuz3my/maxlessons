@@ -40,6 +40,7 @@ create table if not exists public.lessons (
   body text,
   video_url text,
   cover_url text,
+  video_path text,
   published boolean not null default true,
   author_id uuid references public.profiles(id) on delete set null,
   created_at timestamptz not null default now()
@@ -95,5 +96,18 @@ insert into storage.buckets (id, name, public)
 values ('avatars', 'avatars', true)
 on conflict (id) do nothing;
 
+-- Vídeos protegidos: bucket PRIVADO
+insert into storage.buckets (id, name, public)
+values ('lesson-videos', 'lesson-videos', false)
+on conflict (id) do update set public = false;
+
 -- ── Depois que a Max criar a conta dela no site, rode: ─
 -- update public.profiles set role = 'teacher' where email = 'EMAIL_DA_MAX@exemplo.com';
+
+-- ── Permissões (projetos novos do Supabase não liberam tabelas novas sozinhos) ──
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select on public.profiles, public.lessons to authenticated;
+alter default privileges in schema public grant all on tables to service_role;
+alter default privileges in schema public grant all on sequences to service_role;
