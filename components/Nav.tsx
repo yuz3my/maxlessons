@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import { getSession } from '@/lib/session';
+import { avatarOf, displayName, getSession } from '@/lib/session';
+import Avatar from './Avatar';
 
 export default async function Nav() {
   const { user, profile } = await getSession();
+  const name = profile ? displayName(profile) : user?.email?.split('@')[0] ?? '';
   return (
     <header className="nav">
       <Link href="/" className="logo">
@@ -16,7 +18,10 @@ export default async function Nav() {
         {profile?.role === 'teacher' && <Link href="/dashboard" className="pill">max&apos;s dashboard</Link>}
         {user ? (
           <>
-            <Link href="/account">account</Link>
+            <Link href="/account" className="nav-user" title="your profile">
+              <Avatar src={avatarOf(profile)} name={name} size={30} />
+              <span>{name}</span>
+            </Link>
             <form action="/auth/signout" method="post">
               <button className="linklike">log out</button>
             </form>

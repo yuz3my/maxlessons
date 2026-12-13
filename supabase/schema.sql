@@ -9,6 +9,13 @@ create table if not exists public.profiles (
   discord_id text,
   discord_name text,
   notify_discord boolean not null default false,
+  display_name text,
+  pronouns text,
+  bio text,
+  avatar_url text,
+  discord_avatar text,
+  roblox_user_id bigint,
+  roblox_username text,
   created_at timestamptz not null default now()
 );
 
@@ -82,6 +89,10 @@ create policy "lessons so pra quem desbloqueou" on public.lessons
 -- ── Capas das lessons ──────────────────────────────────
 insert into storage.buckets (id, name, public)
 values ('lesson-covers', 'lesson-covers', true)
+on conflict (id) do nothing;
+
+insert into storage.buckets (id, name, public)
+values ('avatars', 'avatars', true)
 on conflict (id) do nothing;
 
 -- ── Depois que a Max criar a conta dela no site, rode: ─

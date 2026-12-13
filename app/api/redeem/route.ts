@@ -19,7 +19,7 @@ export async function POST(req: Request) {
     .update({ used_by: user.id, used_at: new Date().toISOString() })
     .eq('code', clean)
     .is('used_by', null)
-    .select('code')
+    .select('code, roblox_user_id, roblox_username')
     .maybeSingle();
 
   if (!used) {
@@ -30,6 +30,10 @@ export async function POST(req: Request) {
     );
   }
 
-  await db.from('profiles').update({ unlocked: true }).eq('id', user.id);
+  await db.from('profiles').update({
+    unlocked: true,
+    roblox_user_id: used.roblox_user_id,
+    roblox_username: used.roblox_username,
+  }).eq('id', user.id);
   return NextResponse.json({ ok: true });
 }

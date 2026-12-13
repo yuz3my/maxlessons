@@ -8,11 +8,12 @@ type Props = {
   email: string | null;
   unlocked: boolean;
   discordName: string | null;
+  robloxName: string | null;
   notify: boolean;
   discordInvite: string | null;
 };
 
-export default function Settings({ email, unlocked, discordName, notify, discordInvite }: Props) {
+export default function Settings({ email, unlocked, discordName, robloxName, notify, discordInvite }: Props) {
   const [on, setOn] = useState(notify);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
@@ -54,6 +55,10 @@ export default function Settings({ email, unlocked, discordName, notify, discord
         <div className="list-row">
           <span className="muted">lessons</span>
           {unlocked ? <b style={{ color: 'var(--acid)' }}>unlocked ✦</b> : <Link href="/buy" className="btn btn-pink btn-small">unlock</Link>}
+        </div>
+        <div className="list-row">
+          <span className="muted">roblox</span>
+          <b>{robloxName ?? <span className="muted small">linked when you redeem your code</span>}</b>
         </div>
         <div className="list-row">
           <span className="muted">discord</span>

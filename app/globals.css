@@ -227,3 +227,26 @@ a.lesson-card:hover { transform: translateY(-4px) rotate(-.5deg); border-color: 
   .wall { height: 330px; transform: scale(.68); margin-bottom: -60px; }
   .nav-links { gap: 12px; font-size: 14px; }
 }
+
+/* perfis */
+.avatar {
+  display: inline-grid; place-items: center; flex: none; border-radius: 50%; object-fit: cover;
+  background: linear-gradient(135deg, var(--pink), #7a1446); color: #fff;
+  font-family: 'Bowlby One', sans-serif; border: 2px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 0 0 2px var(--pink);
+}
+.nav-user { display: inline-flex; align-items: center; gap: 8px; opacity: 1 !important; }
+.nav-user span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-head { display: flex; align-items: center; gap: 20px; }
+.two-fields { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th { text-align: left; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table a { color: var(--pink2); text-decoration: none; }
+.table a:hover { text-decoration: underline; }
+.who { display: flex; align-items: center; gap: 12px; min-width: 200px; }
+.clamp { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+@media (max-width: 520px) { .two-fields { grid-template-columns: 1fr; } .nav-user span { display: none; } }
