@@ -259,3 +259,12 @@ a.lesson-card:hover { transform: translateY(-4px) rotate(-.5deg); border-color: 
   color: rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .25); text-shadow: 0 2px 4px rgba(0, 0, 0, .7);
   transition: top 1.2s ease, left 1.2s ease; white-space: nowrap;
 }
+
+/* player maior: sai da coluna de texto e ocupa até 1100px */
+.lesson .video {
+  width: min(1100px, calc(100vw - 44px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 46, 136, .25);
+}
