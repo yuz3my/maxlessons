@@ -155,7 +155,7 @@ textarea { min-height: 220px; resize: vertical; line-height: 1.5; }
 .star { position: absolute; color: var(--acid); font-size: 46px; text-shadow: 0 0 18px rgba(232, 255, 58, .6); }
 .st1 { right: 4%; top: 0; }
 .st2 { left: 46%; bottom: 2%; color: var(--pink); }
-.scribble { position: absolute; right: 0; bottom: 8%; color: var(--pink2); font-size: 22px; transform: rotate(-8deg); }
+.scribble { position: absolute; right: 0; bottom: 8%; color: var(--pink2); font-size: 16px; transform: rotate(-8deg); }
 
 /* passos */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-bottom: 80px; }
