@@ -20,8 +20,8 @@ export default function Home() {
             <span className="sticker">lessons</span>
           </h1>
           <p className="lead">
-            Max&apos;s art lessons, from first sketch to finished piece. Buy the gamepass on Roblox,
-            get your code and unlock everything here.
+            Learn to 3D model clothes for Roblox with Max, from the first mesh to a finished
+            piece ready for your avatar. Buy the gamepass on Roblox, get your code and unlock everything here.
           </p>
           <p className="marker scrawl">talent doesn&apos;t only live in LA ✶</p>
           <div className="row">

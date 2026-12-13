@@ -4,7 +4,7 @@ import Nav from '@/components/Nav';
 
 export const metadata: Metadata = {
   title: 'Max Commissions Lessons',
-  description: "Max's art lessons. Buy the gamepass on Roblox, get your code and unlock everything.",
+  description: "Max's lessons on 3D modeling clothes for Roblox. Buy the gamepass on Roblox, get your code and unlock everything.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -47,7 +47,7 @@ export default function DashboardClient({ lessons }: { lessons: L[] }) {
         <h2 style={{ margin: 0, fontFamily: "'Bowlby One', sans-serif", fontWeight: 400 }}>new lesson</h2>
         <div>
           <label htmlFor="title">title</label>
-          <input id="title" name="title" className="input" required maxLength={120} placeholder="e.g. 3-tone shading" />
+          <input id="title" name="title" className="input" required maxLength={120} placeholder="e.g. modeling a puffer jacket" />
         </div>
         <div>
           <label htmlFor="summary">summary (shows on the card and in the alert)</label>
