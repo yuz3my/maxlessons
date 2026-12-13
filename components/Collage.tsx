@@ -21,7 +21,7 @@ export default function Collage() {
       ))}
       <span className="star st1">✶</span>
       <span className="star st2">✦</span>
-      <span className="scribble marker">commissions open ♡</span>
+      <span className="scribble marker">commissions not open (yet) ♡</span>
     </div>
   );
 }
