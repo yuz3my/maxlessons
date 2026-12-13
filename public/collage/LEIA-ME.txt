@@ -1,0 +1,10 @@
+Coloque aqui as fotos da colagem da página inicial:
+
+  1.jpg  → foto da esquerda ("mannequin")
+  2.jpg  → foto de cima ("render")
+  3.jpg  → foto de baixo, direita ("textures")
+  4.jpg  → foto de baixo, esquerda ("UV map")
+  5.jpg  → foto pequena da direita ("MAX")
+
+Pode ser .jpg, .png ou .webp. Se não tiver a foto, aparece o desenho padrão.
+Os textos embaixo de cada foto ficam em components/Collage.tsx (o "cap").

@@ -135,18 +135,23 @@ textarea { min-height: 220px; resize: vertical; line-height: 1.5; }
 .s3 { width: 190px; height: 150px; left: 56%; top: 54%; }
 .s4 { width: 170px; height: 200px; left: 20%; top: 52%; }
 .s5 { width: 150px; height: 160px; left: 78%; top: 26%; }
-.s1 .photo { background: radial-gradient(circle at 50% 38%, #ffe3ef 0 16%, transparent 17%), radial-gradient(ellipse at 50% 100%, #ffe3ef 0 38%, transparent 39%), linear-gradient(160deg, #ff8fc1, #ff2e88 60%, #5b0c35); }
+.s1 .photo { background:
+    url('/collage/1.png') center / cover no-repeat, url('/collage/1.jpg') center / cover no-repeat, url('/collage/1.webp') center / cover no-repeat, radial-gradient(circle at 50% 38%, #ffe3ef 0 16%, transparent 17%), radial-gradient(ellipse at 50% 100%, #ffe3ef 0 38%, transparent 39%), linear-gradient(160deg, #ff8fc1, #ff2e88 60%, #5b0c35); }
 .s2 .photo {
   background:
+    url('/collage/2.png') center / cover no-repeat, url('/collage/2.jpg') center / cover no-repeat, url('/collage/2.webp') center / cover no-repeat,
     linear-gradient(to top, rgba(255, 46, 136, .9) 0 3%, transparent 3%),
     radial-gradient(ellipse at 72% 82%, rgba(255, 46, 136, .65), transparent 48%),
     radial-gradient(ellipse at 22% 74%, rgba(106, 169, 255, .55), transparent 42%),
     repeating-linear-gradient(100deg, transparent 0 9px, rgba(255, 255, 255, .08) 9px 10px),
     linear-gradient(#070b16, #1b2440);
 }
-.s3 .photo { background: linear-gradient(90deg, #ff2e88 0 20%, #ffb3d4 20% 40%, #e8ff3a 40% 60%, #6aa9ff 60% 80%, #c9ccd6 80%); }
-.s4 .photo { background: conic-gradient(#111 25%, #f4f4f4 0 50%, #111 0 75%, #f4f4f4 0) 0 0 / 24px 24px; }
-.s5 .photo { background: linear-gradient(135deg, #fff, #9aa0ad 45%, #fff 55%, #6b6f7c); }
+.s3 .photo { background:
+    url('/collage/3.png') center / cover no-repeat, url('/collage/3.jpg') center / cover no-repeat, url('/collage/3.webp') center / cover no-repeat, linear-gradient(90deg, #ff2e88 0 20%, #ffb3d4 20% 40%, #e8ff3a 40% 60%, #6aa9ff 60% 80%, #c9ccd6 80%); }
+.s4 .photo { background:
+    url('/collage/4.png') center / cover no-repeat, url('/collage/4.jpg') center / cover no-repeat, url('/collage/4.webp') center / cover no-repeat, conic-gradient(#111 25%, #f4f4f4 0 50%, #111 0 75%, #f4f4f4 0) 0 0 / 24px 24px; }
+.s5 .photo { background:
+    url('/collage/5.png') center / cover no-repeat, url('/collage/5.jpg') center / cover no-repeat, url('/collage/5.webp') center / cover no-repeat, linear-gradient(135deg, #fff, #9aa0ad 45%, #fff 55%, #6b6f7c); }
 .star { position: absolute; color: var(--acid); font-size: 46px; text-shadow: 0 0 18px rgba(232, 255, 58, .6); }
 .st1 { right: 4%; top: 0; }
 .st2 { left: 46%; bottom: 2%; color: var(--pink); }
