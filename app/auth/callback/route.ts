@@ -8,10 +8,21 @@ export async function GET(req: Request) {
   const nextParam = url.searchParams.get('next') ?? '/lessons';
   const next = nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '/lessons';
 
-  if (code) {
-    const sb = await supabaseServer();
-    const { data } = await sb.auth.exchangeCodeForSession(code);
-    if (data.user) await syncProfile(data.user);
-  }
+  const fail = (msg: string) => {
+    const to = new URL('/login', url.origin);
+    to.searchParams.set('error', msg);
+    return NextResponse.redirect(to);
+  };
+
+  // Supabase/Discord mandaram um erro de volta
+  const oauthError = url.searchParams.get('error_description') ?? url.searchParams.get('error');
+  if (oauthError) return fail(oauthError);
+  if (!code) return fail('No login code came back. Try again.');
+
+  const sb = await supabaseServer();
+  const { data, error } = await sb.auth.exchangeCodeForSession(code);
+  if (error) return fail(error.message);
+  if (data.user) await syncProfile(data.user);
+
   return NextResponse.redirect(new URL(next, url.origin));
 }

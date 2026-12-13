@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabaseBrowser } from '@/lib/supabase/client';
 
 function nextPath() {
@@ -14,6 +14,12 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
+
+  // Mostra o erro que voltou do login com Discord
+  useEffect(() => {
+    const e = new URLSearchParams(window.location.search).get('error');
+    if (e) setMsg({ kind: 'err', text: `Login failed: ${e}` });
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
