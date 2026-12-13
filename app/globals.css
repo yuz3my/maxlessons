@@ -255,7 +255,7 @@ a.lesson-card:hover { transform: translateY(-4px) rotate(-.5deg); border-color: 
 .video.protected { user-select: none; -webkit-user-select: none; }
 .watermark {
   position: absolute; pointer-events: none; z-index: 2; padding: 4px 10px; border-radius: 8px;
-  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(11px, 1.6vw, 15px);
-  color: rgba(255, 255, 255, .55); background: rgba(0, 0, 0, .25); text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(18px, 3.2vw, 34px);
+  color: rgba(255, 255, 255, .6); background: rgba(0, 0, 0, .25); text-shadow: 0 2px 4px rgba(0, 0, 0, .7);
   transition: top 1.2s ease, left 1.2s ease; white-space: nowrap;
 }

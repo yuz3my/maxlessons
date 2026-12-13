@@ -50,12 +50,8 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   const { data: lesson } = await db.from('lessons').select('*').eq('id', id).maybeSingle();
   if (!lesson) notFound();
 
-  // Link temporário (4h) do vídeo protegido: só quem abriu a página consegue, e expira.
-  let protectedSrc: string | null = null;
-  if (lesson.video_path) {
-    const { data } = await db.storage.from('lesson-videos').createSignedUrl(lesson.video_path, 60 * 60 * 4);
-    protectedSrc = data?.signedUrl ?? null;
-  }
+  // O vídeo protegido passa pelo site (/api/video), que confere o login a cada pedaço.
+  const protectedSrc = lesson.video_path ? `/api/video/${lesson.id}` : null;
   const mark = [displayName(profile), profile.roblox_username ? `@${profile.roblox_username}` : null]
     .filter(Boolean).join(' · ');
 

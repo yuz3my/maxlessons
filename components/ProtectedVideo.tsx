@@ -5,11 +5,11 @@ import { useEffect, useState } from 'react';
 // Player sem botão de download, sem menu de clique direito, sem picture-in-picture,
 // com o nome da aluna passeando por cima (se alguém gravar a tela e vazar, dá pra saber quem foi).
 const SPOTS = [
-  { top: '8%', left: '6%' },
-  { top: '70%', left: '60%' },
-  { top: '40%', left: '30%' },
-  { top: '15%', left: '62%' },
-  { top: '78%', left: '8%' },
+  { top: '8%', left: '5%' },
+  { top: '62%', left: '40%' },
+  { top: '38%', left: '22%' },
+  { top: '12%', left: '45%' },
+  { top: '68%', left: '5%' },
 ];
 
 export default function ProtectedVideo({ src, watermark }: { src: string; watermark: string }) {
